@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="bl-bg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#3730A3"/>
+    </linearGradient>
+    <linearGradient id="bl-line" x1="5" y1="16" x2="27" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#E0E7FF"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#bl-bg)"/>
+  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="7.25" stroke="white" stroke-opacity="0.18" stroke-width="1.5"/>
+  <!-- Upper subtle code rail -->
+  <path d="M7.5 10.5H15.5" stroke="white" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Signature Breakline fracture / pulse line -->
+  <path d="M5.5 17.5H11.2L14.2 11.5L17.8 21.5L20.8 15.5H26.5" stroke="url(#bl-line)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Lower subtle code rail -->
+  <path d="M17.5 24.5H24.5" stroke="white" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Live guardian status dot -->
+  <circle cx="24.5" cy="9.5" r="2.2" fill="#34D399"/>
+</svg>
