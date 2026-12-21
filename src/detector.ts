@@ -338,3 +338,15 @@ export function detectHardcodedSecrets(files: RepoFile[]): DetectedSecret[] {
   }
   return secrets;
 }
+
+/**
+ * Cheap pre-check used when choosing which files to scan: does this file mention
+ * anything the detectors care about (a known vendor API, an AI model id, or a
+ * hardcoded key)? Files that do are scanned before everything else.
+ */
+const MODEL_TEST = new RegExp(MODEL_REGEX.source, "i");
+export function hasScanSignal(content: string): boolean {
+  if (MODEL_TEST.test(content)) return true;
+  if (API_RULES.some((rule) => rule.regex.test(content))) return true;
+  return SECRET_RULES.some((rule) => rule.regex.test(content));
+}

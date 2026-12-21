@@ -13,6 +13,7 @@ import { sendAutomaticCategoryEmails, sendBreaklineEmailAlert } from "./email";
 import {
   createFixPullRequest,
   fetchRepoFiles,
+  fetchRepoFilesDetailed,
   getChangedFilesSince,
   getRepoMeta,
   getSingleFile,
@@ -170,13 +171,18 @@ async function runRepositoryScan(params: {
     const trackedPaths = extractTrackedPaths(parsedManifest);
     const changedSince = await getChangedFilesSince(repo, parsedManifest.lastScannedSha, headSha, ghToken);
     const combinedPaths = Array.from(new Set([...trackedPaths, ...changedSince]));
-    files = await fetchRepoFiles(repo, branch, ghToken, combinedPaths);
+    const loaded = await fetchRepoFilesDetailed(repo, branch, ghToken, combinedPaths);
+    files = loaded.files;
     steps.push(
-      `Loaded internal BREAKLINE.md from Agent Memory — incremental fast scan on ${files.length} tracked/changed file(s)`
+      `Loaded internal BREAKLINE.md from Agent Memory — incremental fast scan on ${files.length} file(s): tracked/changed files plus every manifest${loaded.stats.truncated ? " (capped)" : ""}`
     );
   } else {
-    files = await fetchRepoFiles(repo, branch, ghToken);
-    steps.push(`First scan — bootstrap full scan across ${files.length} repo file(s) & saved internal BREAKLINE.md`);
+    const loaded = await fetchRepoFilesDetailed(repo, branch, ghToken);
+    files = loaded.files;
+    const how = loaded.stats.source === "archive" ? "downloaded the repo in one archive" : "fetched files one by one";
+    steps.push(
+      `First scan — ${how}, ${loaded.stats.candidates} scannable file(s); reading ${files.length} (${loaded.stats.signalFiles} mention a known vendor, model or key${loaded.stats.truncated ? "; capped" : ""}) & saved internal BREAKLINE.md`
+    );
   }
 
   const deps = detectDependencies(files);
